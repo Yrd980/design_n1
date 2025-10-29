@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N1 - 改变世界的实验</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #f5f5f5;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #000;
+        }
+
+        .nav-cta a {
+            font-size: 0.9rem;
+            color: #000;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            border: 1px solid #000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta a:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* ========== HERO/INTRO SECTION ========== */
+        .intro-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 3rem 4rem;
+            background: #ffffff;
+        }
+
+        .intro-headline {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            color: #000;
+        }
+
+        .intro-tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .intro-description {
+            font-size: 0.95rem;
+            color: #999;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* ========== WHAT SECTION ========== */
+        .what-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .what-content {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ========== WHY SECTION ========== */
+        .why-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5rem;
+        }
+
+        .why-item {
+            position: relative;
+        }
+
+        .why-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #f0f0f0;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-item h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #000;
+        }
+
+        .why-item p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-box {
+            border-left: 3px solid #000;
+            padding-left: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .quote-box p {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .quote-attribution {
+            font-size: 0.85rem;
+            color: #bbb;
+        }
+
+        /* ========== MANIFESTO SECTION ========== */
+        .manifesto-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #f9f9f9;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .manifesto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem 6rem;
+            row-gap: 5rem;
+        }
+
+        .manifesto-item h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #000;
+        }
+
+        .manifesto-item p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ========== PHILOSOPHY SECTION ========== */
+        .philosophy-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+            text-align: center;
+        }
+
+        .philosophy-quote {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 1.6;
+            letter-spacing: -0.3px;
+        }
+
+        /* ========== PILLARS SECTION ========== */
+        .pillars-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #f9f9f9;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .pillar {
+            text-align: left;
+        }
+
+        .pillar h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .pillar p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-quote {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        /* ========== TESTIMONIALS SECTION ========== */
+        .testimonials-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .testimonials-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .testimonial {
+            text-align: left;
+        }
+
+        .testimonial-source {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ========== FINAL CTA SECTION ========== */
+        .final-cta-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 8rem 3rem 6rem;
+            background: #f9f9f9;
+            border-top: 1px solid #f5f5f5;
+            text-align: center;
+        }
+
+        .final-cta-text {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: 1px solid #000;
+            background: transparent;
+            color: #000;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #ffffff;
+            border: 1px solid #000;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+            border: 1px solid #333;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 3rem 3rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #000;
+        }
+
+        .footer-links {
+            margin: 2rem 0;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-weight: 500;
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: #bbb;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .why-grid,
+            .pillars-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .manifesto-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .intro-section,
+            .what-section,
+            .why-section,
+            .manifesto-section,
+            .philosophy-section,
+            .pillars-section,
+            .testimonials-section,
+            .final-cta-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .intro-headline {
+                font-size: 2rem;
+            }
+
+            .intro-tagline {
+                font-size: 1rem;
+            }
+
+            .philosophy-quote {
+                font-size: 1.4rem;
+            }
+
+            .final-cta-text {
+                font-size: 1.2rem;
+            }
+
+            .why-number {
+                font-size: 3rem;
+            }
+
+            .final-cta-buttons {
+                flex-direction: column;
+            }
+
+            .final-cta-buttons .btn {
+                width: 100%;
+            }
+
+            footer {
+                padding: 3rem 1.5rem 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .intro-headline {
+                font-size: 1.5rem;
+            }
+
+            .intro-tagline {
+                font-size: 0.95rem;
+            }
+
+            .philosophy-quote {
+                font-size: 1.1rem;
+            }
+
+            .final-cta-text {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <nav>
+        <div class="logo">N1</div>
+        <div class="nav-cta">
+            <a href="#join">Join</a>
+        </div>
+    </nav>
+</header>
+
+<!-- ========== INTRO SECTION ========== -->
+<section class="intro-section">
+    <h1 class="intro-headline">改变世界的实验给有想法的年轻人一个机会。</h1>
+    <p class="intro-tagline">两年。无限可能。有些想法，改变不了等待。</p>
+    <p class="intro-description">N1是一个实验性项目，面向14至22岁相信未来可以被重新发明的年轻人。跳过或停止传统学习路径，获得资源支持和由创业者、投资人、科学家组成的导师网络。</p>
+</section>
+
+<!-- ========== WHAT SECTION ========== -->
+<section class="what-section">
+    <p class="section-label">我们的使命</p>
+    <div class="what-content">
+        <p>N1是一场实验，探索下一代人如何改变世界。我们相信，真正的教育不是传授知识，而是激发勇气。学习即实践，失败是最好的导师。我们在构建属于AI时代的创业文明。</p>
+    </div>
+</section>
+
+<!-- ========== WHY SECTION ========== -->
+<section class="why-section">
+    <p class="section-label">为什么是现在</p>
+    
+    <div class="why-grid">
+        <div class="why-item">
+            <div class="why-number">01</div>
+            <h3>一条不同的路</h3>
+            <p>大学教你已经被做过的事。我们帮你建造还没被建造过的东西。下一代不需要证书——他们需要勇气。</p>
+            <div class="quote-box">
+                <p>"Knowledge that is acquired under compulsion obtains no hold on the mind."</p>
+                <p class="quote-attribution">— 柏拉图</p>
+            </div>
+        </div>
+
+        <div class="why-item">
+            <div class="why-number">02</div>
+            <h3>自由去创造</h3>
+            <p>没有教室。没有成绩。没有干扰。两年时间去追求对你来说重要的想法。我们移除障碍，让你专注于构建改变世界的东西。</p>
+            <div class="quote-box">
+                <p>"真正的学习，是当你决定用双手去理解世界。"</p>
+                <p class="quote-attribution">— N1信条</p>
+            </div>
+        </div>
+
+        <div class="why-item">
+            <div class="why-number">03</div>
+            <h3>你的网络被解锁</h3>
+            <p>你获得已经改变世界的创始人、投资人和工程师的接触。连接很重要。我们提供它。但你必须去建造。</p>
+            <div class="quote-box">
+                <p>"The hardest thing about being a young entrepreneur is that you haven't met everyone you'll need to know."</p>
+                <p class="quote-attribution">— Thiel Fellowship</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== MANIFESTO SECTION ========== -->
+<section class="manifesto-section">
+    <p class="section-label">我们的宣言</p>
+    
+    <div class="manifesto-grid">
+        <div class="manifesto-item">
+            <h4>我们不是什么</h4>
+            <p>我们不是学校。我们不是加速器。我们不是基金。我们不出售梦想，不提供快速成功的公式。</p>
+        </div>
+
+        <div class="manifesto-item">
+            <h4>我们是什么</h4>
+            <p>我们是一场实验。一个由相信未来可以被重新发明的人组成的社群。一个让想法变成现实的地方。</p>
+        </div>
+
+        <div class="manifesto-item">
+            <h4>我们相信什么</h4>
+            <p>学习即实践。失败是最好的导师。真正的教育是让人敢于开始。真正的成长发生在舒适区之外。</p>
+        </div>
+
+        <div class="manifesto-item">
+            <h4>我们在构建什么</h4>
+            <p>不只是一个项目，而是一个文明。属于建造者、思想家和梦想家的文明。属于AI时代的创业新秩序。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PHILOSOPHY SECTION ========== -->
+<section class="philosophy-section">
+    <p class="philosophy-quote">"创业是科学与艺术的结合，本质是理解世界并重写它。"</p>
+</section>
+
+<!-- ========== PILLARS SECTION ========== -->
+<section class="pillars-section">
+    <p class="section-label">三大支柱</p>
+    
+    <div class="pillars-grid">
+        <div class="pillar">
+            <h4>Learn by Doing</h4>
+            <p>真正的学习，是当你决定用双手去理解世界。不是理论，是实践。不是规划，是行动。</p>
+            <p class="pillar-quote">市场是最严苛的老师。</p>
+        </div>
+
+        <div class="pillar">
+            <h4>Think Independently</h4>
+            <p>独立思考不是被教会的，是被逼出来的。当你独自面对选择，你才能真正成长。</p>
+            <p class="pillar-quote">勇气比知识更重要。</p>
+        </div>
+
+        <div class="pillar">
+            <h4>Build with Purpose</h4>
+            <p>建造什么不重要，为什么而建造才重要。使命感让人们超越自己的极限。</p>
+            <p class="pillar-quote">目的给予力量。</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TESTIMONIALS SECTION ========== -->
+<section class="testimonials-section">
+    <p class="testimonials-label">媒体评价</p>
+    
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <p class="testimonial-source">— 新华社</p>
+            <p class="testimonial-text">"N1代表了新一代创业者的精神。他们不被传统教育束缚，用行动改变世界。"</p>
+        </div>
+
+        <div class="testimonial">
+            <p class="testimonial-source">— 36氪</p>
+            <p class="testimonial-text">"这不仅是一个孵化项目，而是一场关于教育和创业本质的实验。"</p>
+        </div>
+
+        <div class="testimonial">
+            <p class="testimonial-source">— 创业黑马</p>
+            <p class="testimonial-text">"年轻人需要的不是资金，是信念。N1给了他们信念。"</p>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FINAL CTA SECTION ========== -->
+<section class="final-cta-section" id="join">
+    <p class="final-cta-text">
+        无论你是创业者、投资人，还是只是好奇世界的探索者。<br>
+        如果你相信未来仍然可以被重新发明，那就来这里。
+    </p>
+    <div class="final-cta-buttons">
+        <a href="https://example.com/apply" class="btn btn-primary">立即申请</a>
+        <a href="https://example.com/community" class="btn">加入社区</a>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p><strong>N1 Experiment</strong></p>
+    <p>改变世界的实验</p>
+    
+    <div class="footer-links">
+        <a href="#why">为什么是现在</a>
+        <a href="mailto:team@n1.com">联系我们</a>
+    </div>
+
+    <p><a href="mailto:team@n1.com">team@n1.com</a></p>
+    
+    <div class="footer-copyright">
+        © 2025 N1 Experiment. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

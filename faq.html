@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - N1</title>
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.7;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #f5f5f5;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        header nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-cta a {
+            font-size: 0.9rem;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.4s ease;
+        }
+
+        .nav-cta a:hover {
+            color: #000;
+        }
+
+        .nav-cta a.btn-join {
+            color: #000;
+            font-weight: 600;
+            padding: 0.6rem 1.4rem;
+            border: 1px solid #000;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta a.btn-join:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* ========== FAQ INTRO SECTION ========== */
+        .faq-intro {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 6rem 3rem 4rem;
+            background: #ffffff;
+        }
+
+        .hero-headline {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        .hero-description a {
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+            transition: all 0.3s ease;
+        }
+
+        .hero-description a:hover {
+            color: #666;
+            border-bottom: 1px solid #666;
+        }
+
+        /* ========== FAQ CONTENT ========== */
+        .faq-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 3rem 6rem;
+        }
+
+        /* ========== SECTION DIVIDER ========== */
+        .faq-section-divider {
+            margin: 5rem 0 4rem;
+            padding: 3rem 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .faq-section-divider h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: -0.3px;
+        }
+
+        /* ========== CHAT BUBBLE ITEM ========== */
+        .faq-bubble-wrap {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .faq-bubble-wrap:nth-child(1) { animation-delay: 0s; }
+        .faq-bubble-wrap:nth-child(2) { animation-delay: 0.1s; }
+        .faq-bubble-wrap:nth-child(3) { animation-delay: 0.2s; }
+        .faq-bubble-wrap:nth-child(4) { animation-delay: 0.3s; }
+        .faq-bubble-wrap:nth-child(5) { animation-delay: 0.4s; }
+        .faq-bubble-wrap:nth-child(6) { animation-delay: 0.5s; }
+        .faq-bubble-wrap:nth-child(7) { animation-delay: 0.6s; }
+        .faq-bubble-wrap:nth-child(8) { animation-delay: 0.7s; }
+        .faq-bubble-wrap:nth-child(9) { animation-delay: 0.8s; }
+        .faq-bubble-wrap:nth-child(10) { animation-delay: 0.9s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Question bubble avatar */
+        .faq-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f5f5f5;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #999;
+            margin-top: 0.2rem;
+        }
+
+        .faq-avatar.answer {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Question bubble */
+        .faq-bubble {
+            flex: 1;
+            background: #f9f9f9;
+            border: 1px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 1rem;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .faq-bubble:hover {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Answer bubble container */
+        .faq-answer-wrap {
+            flex: 1;
+            margin-top: 0.5rem;
+        }
+
+        /* Answer bubble (hidden by default) */
+        .faq-answer {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+            margin: 0;
+        }
+
+        /* When answer is visible on scroll */
+        .faq-bubble-wrap.visible .faq-answer {
+            max-height: 800px;
+            opacity: 1;
+        }
+
+        .faq-answer-content {
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            border-radius: 20px;
+            padding: 1.5rem;
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-weight: 400;
+            margin-top: 0.8rem;
+        }
+
+        .faq-answer-content p {
+            margin: 0 0 1rem 0;
+        }
+
+        .faq-answer-content p:last-child {
+            margin: 0;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8rem 3rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #000;
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 1px solid #000;
+            background: transparent;
+            color: #000;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: #000;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #333;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 3rem 2rem;
+            background: #ffffff;
+            border-top: 1px solid #f5f5f5;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        footer a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: #000;
+        }
+
+        .footer-links {
+            margin: 1.5rem 0;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: #bbb;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-cta {
+                gap: 1rem;
+            }
+
+            .nav-cta a {
+                display: none;
+            }
+
+            .nav-cta a.btn-join {
+                display: inline-block;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+
+            .faq-intro {
+                padding: 4rem 1.5rem;
+            }
+
+            .faq-content {
+                padding: 0 1.5rem 4rem;
+            }
+
+            .hero-headline {
+                font-size: 2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .faq-bubble-wrap {
+                gap: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .faq-avatar {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .faq-bubble {
+                font-size: 0.95rem;
+                padding: 1rem 1.2rem;
+                border-radius: 16px;
+            }
+
+            .faq-answer-content {
+                padding: 1.2rem;
+                font-size: 0.9rem;
+                border-radius: 16px;
+            }
+
+            .faq-section-divider {
+                margin: 3.5rem 0 3rem;
+                padding: 2.5rem 0;
+            }
+
+            .faq-section-divider h2 {
+                font-size: 1.1rem;
+            }
+
+            .cta-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .cta-title {
+                font-size: 1.6rem;
+            }
+
+            .cta-description {
+                font-size: 1rem;
+            }
+
+            footer {
+                padding: 3rem 1.5rem 2rem;
+            }
+
+            .footer-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-headline {
+                font-size: 1.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 0.95rem;
+            }
+
+            .faq-bubble-wrap {
+                gap: 0.6rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .faq-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 0.75rem;
+            }
+
+            .faq-bubble {
+                font-size: 0.9rem;
+                padding: 0.9rem 1rem;
+                border-radius: 16px;
+            }
+
+            .faq-answer-content {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .cta-title {
+                font-size: 1.4rem;
+            }
+
+            .cta-description {
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <nav>
+        <a href="/" class="logo">N1</a>
+        <div class="nav-cta">
+            <a href="/">Home</a>
+            <a href="#faq">FAQ</a>
+            <a href="/apply" class="btn-join">Join</a>
+        </div>
+    </nav>
+</header>
+
+<!-- ========== FAQ INTRO ========== -->
+<section class="faq-intro">
+    <h1 class="hero-headline">常见问题</h1>
+    <p class="hero-tagline">关于N1，你想知道的一切。</p>
+    <p class="hero-description">如果你的问题没有在这里找到答案，请随时 <a href="mailto:team@n1.com">联系我们</a>。</p>
+</section>
+
+<!-- ========== FAQ CONTENT ========== -->
+<section class="faq-content" id="faq">
+    
+    <!-- GROUP 1: ABOUT N1 -->
+    <div class="faq-section-divider">
+        <h2>关于N1</h2>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">N1到底是什么？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>N1是一场实验，面向14至22岁相信未来可以被重新发明的年轻人。我们不是学校、加速器或基金。我们是一个社群，致力于构建属于AI时代的创业文明。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">N1和学校有什么区别？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>学校教你已经被做过的事。N1帮你建造还没被建造过的东西。这里没有教室、没有成绩、没有考试。我们相信学习即实践，失败是最好的导师。</p>
+                    <p>重要的是思想，而不是文凭。下一代改变世界的人，不会来自一张纸。他们来自想法、勇气，和行动。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">N1和加速器有什么区别？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>加速器通常提供资金和短期指导，目标是快速放大。N1是长期的、哲学性的。我们关心的不是快速成功，而是真正的成长。</p>
+                    <p>你有两年时间追求对你来说真正重要的想法。这是足够长去做出改变，足够短去保持专注。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 2: CAN I JOIN -->
+    <div class="faq-section-divider">
+        <h2>我可以参加吗</h2>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">参加N1有年龄限制吗？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>我们的目标人群是14至22岁的年轻人。但最重要的不是年龄——是你对改变世界的承诺和独立思考的能力。年龄只是数字。心态才是一切。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">我需要有创业经验吗？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>不需要。我们寻找的是好奇心、勇气和独立思考的能力。经验可以学到。信念改不了。</p>
+                    <p>最好的创业者不是那些开过最多公司的人，而是那些最敢于尝试的人。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">我需要有一个idea才能申请吗？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>不需要。我们不是在寻找完美的idea——我们在寻找完美的心态。好的idea会在你的行动中显现。</p>
+                    <p>很多伟大的创始人最开始连知道自己要做什么都不知道。他们只是开始建造，然后世界向他们展示了方向。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 3: APPLICATION -->
+    <div class="faq-section-divider">
+        <h2>申请和选择</h2>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">如何申请N1？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>访问我们的申请页面并填写申请表。我们会审阅你的答案，了解你是谁、你信什么、你想建造什么。这不是一个传统的申请——它更像一次对话。</p>
+                    <p>我们关心的是你的想法和勇气，不是你的简历。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">选择过程需要多长时间？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>通常4-8周。我们会进行多轮审查。如果你进入了下一轮，我们可能会邀请你参加面试或一对一的对话。</p>
+                    <p>我们会和你深入讨论你的想法、你为什么想做这件事，以及你如何看待改变。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">我会得到什么？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>资源支持、导师指导、以及由创始人、投资人、工程师和思想家组成的网络。最重要的是——一个允许你用双手改造世界的地方。</p>
+                    <p>你会有时间、空间和支持去追求你的想法。你会有人相信你，即使你自己还不相信自己。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROUP 4: AFTER JOINING -->
+    <div class="faq-section-divider">
+        <h2>参加后</h2>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">N1需要多长时间？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>两年。这足够长，让你真正做出改变。足够短，让你保持专注。两年足以从想法到产品，从产品到市场。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="faq-bubble-wrap">
+        <div class="faq-avatar">Q</div>
+        <div class="faq-answer-wrap">
+            <div class="faq-bubble">我可以同时上学吗？</div>
+            <div class="faq-answer">
+                <div class="faq-answer-content">
+                    <p>可以。但我们建议你专注于一件事。真正的学习需要专注。如果你决定全力投入N1，我们会支持你。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="cta-section">
+    <h2 class="cta-title">还有疑问？</h2>
+    <p class="cta-description">我们很乐意倾听。直接联系我们，我们会尽快回复。</p>
+    <a href="mailto:team@n1.com" class="btn btn-primary">联系我们</a>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p><strong>N1 Experiment</strong></p>
+    <p>改变世界的实验</p>
+    
+    <div class="footer-links">
+        <a href="/">首页</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:team@n1.com">联系我们</a>
+    </div>
+
+    <p><a href="mailto:team@n1.com">team@n1.com</a></p>
+    
+    <div class="footer-copyright">
+        © 2025 N1 Experiment. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    // Intersection Observer for scroll-triggered animations
+    const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Add visible class to trigger answer expansion
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observe all FAQ bubble wraps
+    document.querySelectorAll('.faq-bubble-wrap').forEach(el => {
+        observer.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
