@@ -24,10 +24,9 @@ export default function Landing() {
         <p className="text-sm font-bold tracking-wider text-gray-500 uppercase mb-8">
           我们的使命
         </p>
-        <div className="text-xl text-gray-600 leading-relaxed max-w-4xl">
-          <p>
-            N1是一场实验,探索下一代人如何改变世界。我们相信,真正的教育不是传授知识,而是激发勇气。学习即实践,失败是最好的导师。我们在构建属于AI时代的创业文明。
-          </p>
+        <div className="text-xl text-gray-600 leading-relaxed max-w-4xl"> <p>
+          N1是一场实验,探索下一代人如何改变世界。我们相信,真正的教育不是传授知识,而是激发勇气。学习即实践,失败是最好的导师。我们在构建属于AI时代的创业文明。
+        </p>
         </div>
       </section>
 
@@ -163,42 +162,6 @@ export default function Landing() {
             </p>
             <p className="italic text-base text-gray-500 leading-normal">
               目的给予力量。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* TESTIMONIALS SECTION */}
-      <section className="max-w-[1200px] mx-auto px-12 py-24 border-t border-gray-200">
-        <p className="text-sm font-bold text-gray-500 uppercase mb-12 tracking-wider">
-          媒体评价
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          <div className="text-left">
-            <p className="text-sm font-bold text-gray-400 uppercase mb-4 tracking-wide">
-              — 新华社
-            </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              "N1代表了新一代创业者的精神。他们不被传统教育束缚,用行动改变世界。"
-            </p>
-          </div>
-
-          <div className="text-left">
-            <p className="text-sm font-bold text-gray-400 uppercase mb-4 tracking-wide">
-              — 36氪
-            </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              "这不仅是一个孵化项目,而是一场关于教育和创业本质的实验。"
-            </p>
-          </div>
-
-          <div className="text-left">
-            <p className="text-sm font-bold text-gray-400 uppercase mb-4 tracking-wide">
-              — 创业黑马
-            </p>
-            <p className="text-lg text-gray-600 leading-relaxed">
-              "年轻人需要的不是资金,是信念。N1给了他们信念。"
             </p>
           </div>
         </div>
