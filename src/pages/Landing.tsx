@@ -15,7 +15,7 @@ export default function Landing() {
           两年。无限可能。有些想法,改变不了等待。
         </p>
         <p className="text-lg text-gray-500 mb-12 leading-relaxed max-w-4xl">
-          我们相信，14至22岁是人生的拐点。<br/>
+          我们相信，14至22岁是人生的拐点。
           创业不是职业，而是一次思想与现实的结合实验。
           我们正在构建属于AI时代的创业文明。
         </p>
@@ -117,45 +117,6 @@ export default function Landing() {
         <p className="text-4xl font-normal text-black leading-snug tracking-tight max-w-4xl mx-auto">
           "创业是科学与艺术的结合,本质是理解世界并重写它。"
         </p>
-      </section>
-
-      {/* PILLARS SECTION */}
-      <section className="max-w-[1200px] mx-auto px-12 py-24 border-t border-gray-200">
-        <p className="text-sm font-bold tracking-wider text-gray-500 uppercase mb-12">
-          三大支柱
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
-          <div className="text-left">
-            <h4 className="text-xl font-bold mb-4 text-black">Learn by Doing</h4>
-            <p className="text-lg text-gray-600 leading-relaxed mb-4">
-              真正的学习,是当你决定用双手去理解世界。不是理论,是实践。不是规划,是行动。
-            </p>
-            <p className="italic text-base text-gray-500 leading-normal">
-              市场是最严苛的老师。
-            </p>
-          </div>
-
-          <div className="text-left">
-            <h4 className="text-xl font-bold mb-4 text-black">Think Independently</h4>
-            <p className="text-lg text-gray-600 leading-relaxed mb-4">
-              独立思考不是被教会的,是被逼出来的。当你独自面对选择,你才能真正成长。
-            </p>
-            <p className="italic text-base text-gray-500 leading-normal">
-              勇气比知识更重要。
-            </p>
-          </div>
-
-          <div className="text-left">
-            <h4 className="text-xl font-bold mb-4 text-black">Build with Purpose</h4>
-            <p className="text-lg text-gray-600 leading-relaxed mb-4">
-              建造什么不重要,为什么而建造才重要。使命感让人们超越自己的极限。
-            </p>
-            <p className="italic text-base text-gray-500 leading-normal">
-              目的给予力量。
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* FINAL CTA SECTION */}
