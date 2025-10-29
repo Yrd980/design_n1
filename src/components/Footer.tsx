@@ -16,12 +16,6 @@ export default function Footer() {
       </p>
 
       <div className="my-8 flex gap-8 justify-center flex-wrap">
-        <Link
-          to="/#why"
-          className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
-        >
-          为什么是现在
-        </Link>
         <a
           href="mailto:team@n1.com"
           className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
@@ -32,7 +26,7 @@ export default function Footer() {
           to="/faq"
           className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
         >
-          为什么是现在
+          常见问题
         </Link>
         <Link
           to="/about"
@@ -50,7 +44,7 @@ export default function Footer() {
           to="/faq/interactive"
           className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
         >
-          互动问答
+          互动
         </Link>
 
       </div>

@@ -15,72 +15,61 @@ export default function Landing() {
           两年。无限可能。有些想法,改变不了等待。
         </p>
         <p className="text-lg text-gray-500 mb-12 leading-relaxed max-w-4xl">
-          N1是一个实验性项目,面向14至22岁相信未来可以被重新发明的年轻人。跳过或停止传统学习路径,获得资源支持和由创业者、投资人、科学家组成的导师网络。
-        </p>
-      </section>
-
-      {/* WHAT SECTION */}
-      <section className="max-w-[1200px] mx-auto px-12 py-24 border-t border-gray-200">
-        <p className="text-sm font-bold tracking-wider text-gray-500 uppercase mb-8">
-          我们的使命
-        </p>
-        <div className="text-xl text-gray-600 leading-relaxed max-w-4xl"> <p>
-          我们相信，14至22岁是人生的拐点。
+          我们相信，14至22岁是人生的拐点。<br/>
           创业不是职业，而是一次思想与现实的结合实验。
           我们正在构建属于AI时代的创业文明。
         </p>
-        </div>
       </section>
 
       {/* WHY SECTION */}
-      <section className="max-w-[1200px] mx-auto px-12 py-24 border-t border-gray-200">
-        <p className="text-sm font-bold tracking-wider text-gray-500 uppercase mb-12">
+      <section className="max-w-[1400px] mx-auto px-12 py-32 border-t border-gray-200">
+        <p className="text-sm font-bold tracking-wider text-gray-500 uppercase mb-16">
           为什么是现在
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-20">
           {/* Why Item 1 */}
           <div className="relative">
-            <div className="text-8xl font-black text-gray-100 leading-none mb-8">01</div>
-            <h3 className="text-2xl font-bold mb-6 text-black">一条不同的路</h3>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8">
+            <div className="text-[120px] font-black text-gray-100 leading-none mb-10">01</div>
+            <h3 className="text-3xl font-bold mb-8 text-black leading-tight">一条不同的路</h3>
+            <p className="text-xl text-gray-600 leading-relaxed mb-10">
               大学教你已经被做过的事。我们帮你建造还没被建造过的东西。下一代不需要证书——他们需要勇气。
             </p>
-            <div className="border-l-[3px] border-black pl-6 mt-8">
-              <p className="italic text-base text-gray-500 leading-relaxed mb-2">
+            <div className="border-l-[4px] border-black pl-8 mt-10">
+              <p className="italic text-lg text-gray-500 leading-relaxed mb-3">
                 "Knowledge that is acquired under compulsion obtains no hold on the mind."
               </p>
-              <p className="text-sm text-gray-400">— 柏拉图</p>
+              <p className="text-base text-gray-400 font-medium">— 柏拉图</p>
             </div>
           </div>
 
           {/* Why Item 2 */}
           <div className="relative">
-            <div className="text-8xl font-black text-gray-100 leading-none mb-8">02</div>
-            <h3 className="text-2xl font-bold mb-6 text-black">自由去创造</h3>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8">
+            <div className="text-[120px] font-black text-gray-100 leading-none mb-10">02</div>
+            <h3 className="text-3xl font-bold mb-8 text-black leading-tight">自由去创造</h3>
+            <p className="text-xl text-gray-600 leading-relaxed mb-10">
               没有教室。没有成绩。没有干扰。两年时间去追求对你来说重要的想法。我们移除障碍,让你专注于构建改变世界的东西。
             </p>
-            <div className="border-l-[3px] border-black pl-6 mt-8">
-              <p className="italic text-base text-gray-500 leading-relaxed mb-2">
-                "真正的学习,是当你决定用双手去理解世界。"
+            <div className="border-l-[4px] border-black pl-8 mt-10">
+              <p className="italic text-lg text-gray-500 leading-relaxed mb-3">
+                "My grandmother wanted me to have an education, so she kept me out of school."
               </p>
-              <p className="text-sm text-gray-400">— N1信条</p>
+              <p className="text-base text-gray-400 font-medium">— Margaret Mead</p>
             </div>
           </div>
 
           {/* Why Item 3 */}
           <div className="relative">
-            <div className="text-8xl font-black text-gray-100 leading-none mb-8">03</div>
-            <h3 className="text-2xl font-bold mb-6 text-black">你的网络被解锁</h3>
-            <p className="text-lg text-gray-600 leading-relaxed mb-8">
+            <div className="text-[120px] font-black text-gray-100 leading-none mb-10">03</div>
+            <h3 className="text-3xl font-bold mb-8 text-black leading-tight">你的网络被解锁</h3>
+            <p className="text-xl text-gray-600 leading-relaxed mb-10">
               你获得已经改变世界的创始人、投资人和工程师的接触。连接很重要。我们提供它。但你必须去建造。
             </p>
-            <div className="border-l-[3px] border-black pl-6 mt-8">
-              <p className="italic text-base text-gray-500 leading-relaxed mb-2">
+            <div className="border-l-[4px] border-black pl-8 mt-10">
+              <p className="italic text-lg text-gray-500 leading-relaxed mb-3">
                 "The hardest thing about being a young entrepreneur is that you haven't met everyone you'll need to know."
               </p>
-              <p className="text-sm text-gray-400">— Thiel Fellowship</p>
+              <p className="text-base text-gray-400 font-medium">— Thiel Fellowship</p>
             </div>
           </div>
         </div>
