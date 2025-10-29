@@ -1,4 +1,9 @@
 import { Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import FAQ from '../pages/FAQ';
+import FAQInteractive from '../pages/FAQInteractive';
+import About from '../pages/About';
+
 
 export default function Footer() {
   return (
@@ -23,6 +28,31 @@ export default function Footer() {
         >
           联系我们
         </a>
+        <Link
+          to="/faq"
+          className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
+        >
+          为什么是现在
+        </Link>
+        <Link
+          to="/about"
+          className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
+        >
+          关于我们
+        </Link>
+        <Link
+          to="/faq"
+          className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
+        >
+          常见问题
+        </Link>
+        <Link
+          to="/faq/interactive"
+          className="text-gray-600 no-underline font-medium transition-colors duration-150 hover:text-black"
+        >
+          互动问答
+        </Link>
+
       </div>
 
       <p className="text-base text-gray-500 mb-4 leading-normal">
@@ -34,9 +64,6 @@ export default function Footer() {
         </a>
       </p>
 
-      <div className="text-sm text-gray-400 mt-8 pt-8 border-t border-gray-200">
-        © 2025 N1 Experiment. All rights reserved.
-      </div>
     </footer>
   );
 }

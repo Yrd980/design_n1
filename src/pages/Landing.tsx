@@ -25,7 +25,9 @@ export default function Landing() {
           我们的使命
         </p>
         <div className="text-xl text-gray-600 leading-relaxed max-w-4xl"> <p>
-          N1是一场实验,探索下一代人如何改变世界。我们相信,真正的教育不是传授知识,而是激发勇气。学习即实践,失败是最好的导师。我们在构建属于AI时代的创业文明。
+          我们相信，14至22岁是人生的拐点。
+          创业不是职业，而是一次思想与现实的结合实验。
+          我们正在构建属于AI时代的创业文明。
         </p>
         </div>
       </section>
