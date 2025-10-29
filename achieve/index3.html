@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Split Quote Layout</title>
+
+<!-- Google fonts to approximate the screenshot -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --right-bg: #1f1f1f;
+    --light: #fff;
+    --muted: #9b9b9b;
+    --accent: #eaeaea;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background:var(--light);
+    color:#111;
+  }
+
+  /* Layout: two columns */
+  .split {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    min-height:100vh;
+    overflow:hidden;
+  }
+
+  /* Small index at top-left of each side */
+  .index {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    font-family: "Space Mono", monospace;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  /* Left column */
+  .left {
+    position:relative;
+    padding: 64px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    background: white;
+    overflow:hidden;
+  }
+
+  /* Big stacked headline — break lines naturally by wrapping */
+  .headline {
+    width: min(70ch, 78%);
+    line-height: 0.95;
+    margin: 0;
+    font-weight: 900;
+    /* Fluid type scale */
+    font-size: clamp(48px, 12vw, 160px);
+    letter-spacing: -0.02em;
+    word-break:break-word;
+    display:block;
+    color: #000;
+    transform-origin: left center;
+  }
+
+  /* Right column */
+  .right {
+    position:relative;
+    background: var(--right-bg);
+    color: var(--accent);
+    padding: 64px 84px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+
+  .quote {
+    font-family: "Space Mono", monospace;
+    font-size: clamp(24px, 3.2vw, 44px);
+    line-height: 1.2;
+    margin: 12px 0 18px 0;
+    font-weight: 400;
+    white-space: pre-wrap;
+  }
+
+  .quote-mark {
+    font-size: 1.05em;
+  }
+
+  .author {
+    font-family: "Space Mono", monospace;
+    color: #cfcfcf;
+    margin-top: 6px;
+    margin-bottom: 28px;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+  }
+
+  .body {
+    font-family: "Space Mono", monospace;
+    color: #d2d2d2;
+    font-size: clamp(14px, 1.3vw, 18px);
+    line-height: 1.8;
+    max-width: 44ch;
+    margin-top: 8px;
+  }
+
+  /* Make sure left large text wraps into vertical stack similar to the screenshot */
+  .headline br {
+    display:block;
+    content:'';
+  }
+
+  /* Responsive: switch to stacked layout on narrow screens */
+  @media (max-width:900px){
+    .split{
+      grid-template-columns: 1fr;
+      grid-auto-rows: min-content;
+    }
+    .left, .right {
+      padding: 40px;
+    }
+    .left { order: 1; }
+    .right { order: 2; }
+    .headline {
+      font-size: clamp(40px, 9vw, 84px);
+    }
+  }
+
+  /* Optional: a subtle vertical divider line between columns on wide screens */
+  @media (min-width: 900px){
+    .split::after{
+      content:'';
+      grid-column:1 / -1;
+      position:absolute;
+      left:50%;
+      top:0;
+      bottom:0;
+      width: 1px;
+      background: rgba(0,0,0,0.06);
+      transform: translateX(-0.5px);
+      pointer-events:none;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="split">
+  <div class="left" aria-hidden="false">
+    <div class="index">01</div>
+
+    <h1 class="headline" id="headline">
+      <!-- Add <br> where you want forced line breaks to mimic the stacked style -->
+      A<br>different<br>path for<br>everyone
+    </h1>
+  </div>
+
+  <div class="right" role="article" aria-label="Quote and description">
+    <div class="index">01</div>
+
+    <div class="quote" id="quote">
+      <span class="quote-mark">“</span>
+      Knowledge that is
+      acquired under
+      compulsion obtains no
+      hold on the mind.
+      <span class="quote-mark">”</span>
+    </div>
+
+    <div class="author">— Plato</div>
+
+    <p class="body" id="body">
+      College can be good for learning about what’s
+      been done before, but it can also discourage
+      you from doing something new. Each of our
+      fellows charts a unique course; together they
+      have proven that young people can succeed by
+      thinking for themselves instead of following a
+      traditional track and competing on old career
+      tracks.
+    </p>
+  </div>
+</div>
+
+<script>
+  // Page is fully visible without animations
+</script>
+
+</body>
+</html>
